@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.DoraMenu" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#23C9F2</item>
+        <item name="android:statusBarColor">#062C62</item>
+        <item name="android:navigationBarColor">#041B3D</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
