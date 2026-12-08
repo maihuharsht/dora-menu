@@ -1,0 +1,56 @@
+workflows:
+  dora_menu_android_debug:
+    name: DORA-MENU Android debug APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    environment:
+      java: 17
+
+    scripts:
+      - name: Install Android SDK 37
+        script: |
+          SDKMANAGER="${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | head -n 1)"
+          fi
+
+          if [ ! -x "$SDKMANAGER" ]; then
+            echo "Could not find Android sdkmanager under $ANDROID_SDK_ROOT"
+            exit 1
+          fi
+
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          yes | "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+
+      - name: Install Gradle 9.6.0
+        script: |
+          GRADLE_VERSION="9.6.0"
+          GRADLE_DIR="$CM_BUILD_DIR/.gradle-dist"
+          mkdir -p "$GRADLE_DIR"
+
+          curl -fL "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" \
+            -o "$CM_BUILD_DIR/gradle-${GRADLE_VERSION}-bin.zip"
+
+          unzip -q "$CM_BUILD_DIR/gradle-${GRADLE_VERSION}-bin.zip" -d "$GRADLE_DIR"
+          "$GRADLE_DIR/gradle-${GRADLE_VERSION}/bin/gradle" --version
+
+      - name: Run unit tests and build debug APK
+        script: |
+          "$CM_BUILD_DIR/.gradle-dist/gradle-9.6.0/bin/gradle" \
+            --no-daemon \
+            :app:testDebugUnitTest \
+            :app:assembleDebug
+
+    artifacts:
+      - app/build/outputs/apk/debug/app-debug.apk
+      - app/build/reports/tests/testDebugUnitTest/**
+
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
