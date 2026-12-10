@@ -1,6 +1,7 @@
 package com.harshit.doramenu.widget
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.ui.graphics.Color
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
@@ -19,7 +20,6 @@ import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.height
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
@@ -27,8 +27,8 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.dp
-import androidx.glance.unit.sp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.harshit.doramenu.MainActivity
 import com.harshit.doramenu.R
 import com.harshit.doramenu.data.LocalStore
@@ -48,7 +48,7 @@ class DoraMenuWidget : GlanceAppWidget() {
                     .background(Color(0xFF082B5E))
                     .appWidgetBackground()
                     .cornerRadius(26.dp)
-                    .clickable(actionStartActivity<MainActivity>())
+                    .clickable(actionStartActivity(Intent(context, MainActivity::class.java)))
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
