@@ -71,6 +71,7 @@ import com.harshit.doramenu.data.MenuFeed
 import com.harshit.doramenu.data.MenuRepository
 import com.harshit.doramenu.data.NextMealResolver
 import com.harshit.doramenu.data.UpcomingMeal
+import androidx.glance.appwidget.updateAll
 import com.harshit.doramenu.widget.DoraMenuWidget
 import com.harshit.doramenu.widget.WidgetRefreshScheduler
 import kotlinx.coroutines.delay
